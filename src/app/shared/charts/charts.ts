@@ -110,19 +110,6 @@ abstract class AxisChart {
       }
     }
   `,
-  styles: `
-    .bulle {
-      position: absolute;
-      transform: translate(-50%, -100%);
-      pointer-events: none;
-      white-space: nowrap;
-      background: var(--color-noir);
-      color: var(--color-blanc);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.35rem 0.6rem;
-    }
-  `,
 })
 export class BarChart extends AxisChart {
   protected readonly bars = computed(() => {
@@ -180,19 +167,6 @@ export class BarChart extends AxisChart {
           {{ points()[hover()!].tooltip }}
         </div>
       }
-    }
-  `,
-  styles: `
-    .bulle {
-      position: absolute;
-      transform: translate(-50%, -100%);
-      pointer-events: none;
-      white-space: nowrap;
-      background: var(--color-noir);
-      color: var(--color-blanc);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.35rem 0.6rem;
     }
   `,
 })

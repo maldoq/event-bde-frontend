@@ -164,6 +164,20 @@
     margin-top: 0.3rem;
   }
 
+  /* Bulle des graphiques. Ici et pas dans les composants : deux composants au style identique
+     empêchent « ng build » et « ng test » de se terminer (Angular 21.2). */
+  .bulle {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    white-space: nowrap;
+    background: var(--color-noir);
+    color: var(--color-blanc);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.6rem;
+  }
+
   .apparait {
     animation: apparait 0.6s ease both;
   }
