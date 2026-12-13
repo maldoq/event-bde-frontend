@@ -24,6 +24,12 @@ const TZ = '+0000';
     .programme { position: relative; z-index: 0; margin-left: auto; width: 62%; padding: 2.6rem 1rem 3.5rem; }
     .programme .tag { position: absolute; top: -1rem; left: 50%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
     .barbecue { position: relative; z-index: 1; width: 112%; max-width: none; margin: -9% -6% 0; }
+    /* « Jeu tombola » bicolore, coupé en biais comme sur l'affiche. */
+    .titre-jeu {
+      color: transparent;
+      background: linear-gradient(176deg, #d8d6d6 52%, #fff 52.4%);
+      background-clip: text;
+    }
     /* Billet de tombola : encoches comprises. */
     .billet {
       --encoche: 16px;
@@ -120,6 +126,24 @@ const TZ = '+0000';
       </div>
     </section>
 
+    @if (prizes().length) {
+      <section id="tombola" class="scroll-mt-20 overflow-hidden" aria-labelledby="titre-tombola">
+        <div class="mx-auto max-w-5xl px-4 pt-20 text-center sm:px-8">
+          <h2 id="titre-tombola" class="titre-jeu font-titre text-7xl leading-[.9] tracking-tight uppercase sm:text-9xl">Jeu tombola</h2>
+          <p class="font-script text-5xl sm:text-6xl">Gratuit !!!</p>
+          <ul class="mt-10 flex flex-wrap justify-center gap-4">
+            @for (prize of prizes(); track prize.id) { <li class="pastille sm:px-7">{{ prize.title }}</li> }
+          </ul>
+          @if (!over()) {
+            <p class="mx-auto mt-8 max-w-xl text-lg">Ton numéro de tombola est donné avec ton ticket, dès ton enregistrement.</p>
+            <a routerLink="/enregistrement" class="btn btn-feu mt-5 !text-2xl"><svg lucideTicket aria-hidden="true"></svg> {{ cta() }}</a>
+          }
+          <img src="brand/lots-tombola.webp" alt="Des tickets de concert et trois sacs Axelle Sanogo" width="1200" height="479" loading="lazy"
+               class="mx-auto mt-8 w-full" />
+        </div>
+      </section>
+    }
+
     <section id="talents" class="relative scroll-mt-20 overflow-hidden" aria-labelledby="titre-talents">
       <img src="brand/micro.webp" alt="" width="264" height="508" loading="lazy"
            class="pointer-events-none absolute top-10 left-0 hidden w-32 md:block xl:w-56" />
@@ -157,6 +181,7 @@ export class Home {
 
   protected readonly phases = this.section('program_phase');
   protected readonly dressCode = this.section('dress_code');
+  protected readonly prizes = this.section('raffle_prize');
   protected readonly talents = this.section('talent_category');
   protected readonly contacts = this.section('talent_whatsapp');
 
