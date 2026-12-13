@@ -1,0 +1,7 @@
+{
+  "/weekoff/backend": {
+    "target": "http://localhost:8002",
+    "secure": false,
+    "pathRewrite": { "^/weekoff/backend": "" }
+  }
+}
