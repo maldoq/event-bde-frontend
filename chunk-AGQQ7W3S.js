@@ -1,0 +1,1 @@
+import{b as i}from"./chunk-IYUFMBVI.js";import{a}from"./chunk-YFLDGIBS.js";import{L as o,Q as r,j as n,w as t}from"./chunk-B2IJLGD4.js";var c=class e{event=i(r(a).currentEvent().pipe(t(()=>n(null))),{initialValue:void 0});static \u0275fac=function(f){return new(f||e)};static \u0275prov=o({token:e,factory:e.\u0275fac,providedIn:"root"})};export{c as a};
