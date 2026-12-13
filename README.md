@@ -38,3 +38,5 @@ npx ng build
 ```
 
 Le résultat est dans `dist/frontend/browser`. Il est servi sous `https://bde.inphb.ci/weekoff/` (dossier `public_html/weekoff`).
+
+À chaque envoi sur `main`, GitHub teste et construit le site, puis place le résultat sur la branche `site`, que le serveur installe. Ne pas modifier cette branche à la main.
