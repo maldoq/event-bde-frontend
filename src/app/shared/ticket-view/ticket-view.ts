@@ -11,7 +11,7 @@ import { saveBlob } from '../../core/download';
   template: `
     <div class="carte mx-auto max-w-sm p-3">
       @if (imageUrl(); as url) {
-        <img [src]="url" alt="Ton ticket Week'Off avec son QR code" class="w-full" width="1000" height="1800" />
+        <img [src]="url" alt="Ton ticket The Pulse 2 avec son QR code et ton numéro de tombola" class="w-full" width="1000" height="1800" />
       } @else if (error()) {
         <p class="p-4 text-erreur">{{ error() }}</p>
       } @else {
@@ -21,10 +21,10 @@ import { saveBlob } from '../../core/download';
       }
     </div>
     <div class="mx-auto mt-5 grid max-w-sm gap-3 sm:grid-cols-2">
-      <button type="button" class="btn btn-jaune" (click)="download('png')" [disabled]="busy()">
+      <button type="button" class="btn btn-feu" (click)="download('png')" [disabled]="busy()">
         <svg lucideDownload aria-hidden="true"></svg> Image PNG
       </button>
-      <button type="button" class="btn btn-noir" (click)="download('pdf')" [disabled]="busy()">
+      <button type="button" class="btn btn-blanc" (click)="download('pdf')" [disabled]="busy()">
         <svg lucideDownload aria-hidden="true"></svg> PDF
       </button>
     </div>
@@ -56,7 +56,7 @@ export class TicketView {
     this.busy.set(true);
     this.api.renderTicket(this.token(), format).subscribe({
       next: (blob) => {
-        saveBlob(blob, `ticket-weekoff.${format}`);
+        saveBlob(blob, `ticket-the-pulse.${format}`);
         this.busy.set(false);
       },
       error: (e) => {

@@ -51,13 +51,13 @@ export interface Outcome {
 
 const TONE_CLASSES: Record<Tone, string> = {
   success: 'bg-succes text-blanc',
-  warning: 'bg-jaune text-noir',
+  warning: 'bg-ambre text-noir',
   danger: 'bg-erreur text-blanc',
 };
 
 const HISTORY_LABELS: Record<string, string> = {
   valid: 'Vérifié',
-  served: 'Repas remis',
+  served: 'Plat remis',
   rejected: 'Rejeté',
   cancelled: 'Annulé',
   already_consumed: 'Déjà utilisé',
@@ -84,13 +84,14 @@ const HISTORY_LABELS: Record<string, string> = {
     LucideTriangleExclamationPoint,
     LucideWifiOff,
   ],
+  host: { class: 'clair' },
   styles: `
-    :host { display: block; min-height: 100dvh; background: #111; color: #fff; }
+    :host { display: block; min-height: 100dvh; background: #0a0a0a; color: #fff; }
     .viseur { position: relative; aspect-ratio: 1; overflow: hidden; background: #000; }
     .viseur video { width: 100%; height: 100%; object-fit: cover; }
     .viseur::after {
       content: ''; position: absolute; inset: 14%;
-      border: 4px solid #ffc928; border-radius: 18px;
+      border: 4px solid #fb9603; border-radius: 18px;
       box-shadow: 0 0 0 100vmax rgb(0 0 0 / .35);
     }
     .numero { font-size: 1.75rem; letter-spacing: .3em; text-transform: uppercase; text-align: center; font-weight: 700; }
@@ -103,17 +104,17 @@ const HISTORY_LABELS: Record<string, string> = {
       </p>
     }
 
-    <header class="flex items-center justify-between gap-3 bg-bleu px-4 py-3 shadow-[0_2px_0_#000]">
+    <header class="flex items-center justify-between gap-3 bg-noir px-4 py-3 border-b-4 border-flamme">
       <div class="flex items-center gap-3">
-        <img src="brand/logo-jaune-blanc.webp" alt="" class="h-10 w-auto" width="49" height="50" />
+        <img src="brand/logo-pulse.webp" alt="" class="h-10 w-auto" width="43" height="40" />
         <div class="leading-tight">
-          <p class="font-titre text-xl uppercase">Contrôle repas</p>
-          @if (user(); as u) { <p class="text-xs text-blue-100">{{ u.first_name || u.email }}</p> }
+          <p class="font-titre text-xl uppercase">Contrôle des plats</p>
+          @if (user(); as u) { <p class="text-xs text-neutral-300">{{ u.first_name || u.email }}</p> }
         </div>
       </div>
       @if (user()) {
         <div class="flex items-center gap-4">
-          <p class="text-right leading-tight"><span class="font-titre text-2xl text-jaune">{{ stats()?.served_count ?? 0 }}</span><br /><span class="text-[10px] uppercase">servis</span></p>
+          <p class="text-right leading-tight"><span class="font-titre text-2xl text-ambre">{{ stats()?.served_count ?? 0 }}</span><br /><span class="text-[10px] uppercase">servis</span></p>
           <button type="button" class="p-2" (click)="toggleHistory()" [attr.aria-pressed]="showHistory()" aria-label="Historique">
             <svg lucideHistory aria-hidden="true"></svg>
           </button>
@@ -131,7 +132,7 @@ const HISTORY_LABELS: Record<string, string> = {
         }
         @case ('anonymous') {
           <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate class="grid gap-5 bg-blanc p-6 text-noir">
-            <h1 class="font-titre text-3xl text-bleu uppercase">Connexion contrôleur</h1>
+            <h1 class="font-titre text-3xl text-accent uppercase">Connexion contrôleur</h1>
             <div>
               <label for="email" class="champ-label">E-mail</label>
               <input id="email" type="email" formControlName="email" class="champ" autocomplete="username" />
@@ -141,17 +142,17 @@ const HISTORY_LABELS: Record<string, string> = {
               <input id="password" type="password" formControlName="password" class="champ" autocomplete="current-password" />
             </div>
             @if (loginError()) { <p class="font-semibold text-erreur" role="alert">{{ loginError() }}</p> }
-            <button type="submit" class="btn btn-jaune" [disabled]="busy()">
+            <button type="submit" class="btn btn-feu" [disabled]="busy()">
               @if (busy()) { <svg lucideLoaderCircle class="animate-spin" aria-hidden="true"></svg> } Se connecter
             </button>
           </form>
         }
         @case ('revoked') {
-          <section class="mx-auto max-w-md border-2 border-jaune bg-white/10 p-6 text-center" role="alert" aria-labelledby="titre-retire">
-            <svg lucideShieldOff class="mx-auto size-12 text-jaune" aria-hidden="true"></svg>
+          <section class="mx-auto max-w-md border-2 border-ambre bg-white/10 p-6 text-center" role="alert" aria-labelledby="titre-retire">
+            <svg lucideShieldOff class="mx-auto size-12 text-ambre" aria-hidden="true"></svg>
             <h1 id="titre-retire" class="mt-3 font-titre text-3xl uppercase">Droit de scan retiré</h1>
             <p class="mt-3 text-neutral-200">L'administrateur a retiré ton droit de scanner et de valider les tickets. Demande-lui de te le redonner, puis vérifie à nouveau.</p>
-            <button type="button" class="btn btn-jaune mt-6 w-full" [disabled]="busy()" (click)="checkAgain()">
+            <button type="button" class="btn btn-feu mt-6 w-full" [disabled]="busy()" (click)="checkAgain()">
               @if (busy()) { <svg lucideLoaderCircle class="animate-spin" aria-hidden="true"></svg> } Vérifier à nouveau
             </button>
           </section>
@@ -160,7 +161,7 @@ const HISTORY_LABELS: Record<string, string> = {
           @if (showHistory()) {
             <section aria-labelledby="titre-historique">
               <h1 id="titre-historique" class="font-titre text-3xl uppercase">Mes derniers scans</h1>
-              <p class="mt-1 text-sm text-neutral-300">{{ stats()?.served_count ?? 0 }} repas remis</p>
+              <p class="mt-1 text-sm text-neutral-300">{{ stats()?.served_count ?? 0 }} plats remis</p>
               <ol class="mt-4 grid gap-2">
                 @for (item of stats()?.items ?? []; track $index) {
                   <li class="flex items-center justify-between gap-3 bg-white/10 px-3 py-2 text-sm">
@@ -172,14 +173,14 @@ const HISTORY_LABELS: Record<string, string> = {
                   <li class="text-neutral-300">Aucun scan pour le moment.</li>
                 }
               </ol>
-              <button type="button" class="btn btn-jaune mt-6 w-full" (click)="toggleHistory()">Retour au scan</button>
+              <button type="button" class="btn btn-feu mt-6 w-full" (click)="toggleHistory()">Retour au scan</button>
             </section>
           } @else {
             <div class="viseur" [class.hidden]="phase() !== 'camera' && phase() !== 'checking'">
               <video #video muted playsinline aria-label="Image de la caméra"></video>
               @if (phase() === 'checking') {
                 <div class="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
-                  <svg lucideLoaderCircle class="size-12 animate-spin text-jaune" aria-hidden="true"></svg>
+                  <svg lucideLoaderCircle class="size-12 animate-spin text-ambre" aria-hidden="true"></svg>
                 </div>
               }
             </div>
@@ -192,19 +193,19 @@ const HISTORY_LABELS: Record<string, string> = {
                 </div>
               } @else {
                 <p class="mt-4 flex items-center justify-center gap-2 text-center text-lg">
-                  <svg lucideScanLine aria-hidden="true" class="text-jaune"></svg> Vise le QR code : il est validé dès la lecture
+                  <svg lucideScanLine aria-hidden="true" class="text-ambre"></svg> Vise le QR code : il est validé dès la lecture
                 </p>
               }
 
               <form [formGroup]="numberForm" (ngSubmit)="submitNumber()" novalidate class="mt-5 bg-blanc p-4 text-noir" aria-labelledby="titre-saisie">
                 <h2 id="titre-saisie" class="flex items-center gap-2 font-semibold">
-                  <svg lucideKeyboard aria-hidden="true" class="size-5 text-bleu"></svg> Le scan ne passe pas ?
+                  <svg lucideKeyboard aria-hidden="true" class="size-5 text-accent"></svg> Le scan ne passe pas ?
                 </h2>
-                <label for="numero" class="mt-1 block text-sm text-doux">Saisis le N° imprimé en haut à droite du ticket.</label>
+                <label for="numero" class="mt-1 block text-sm text-doux">Saisis le code de secours à 6 caractères, imprimé sous le QR code (pas le numéro de tombola).</label>
                 <div class="mt-3 flex gap-2">
                   <input id="numero" formControlName="number" class="champ numero min-w-0 flex-1" maxlength="12"
                          placeholder="BD9K3F" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" />
-                  <button type="submit" class="btn btn-jaune shrink-0 px-5">Valider</button>
+                  <button type="submit" class="btn btn-feu shrink-0 px-5">Valider</button>
                 </div>
                 @if (numberError()) { <p class="mt-2 font-semibold text-erreur" role="alert">{{ numberError() }}</p> }
               </form>
@@ -223,14 +224,14 @@ const HISTORY_LABELS: Record<string, string> = {
                     @if (o.participant; as p) {
                       <div class="mt-5 bg-blanc p-4 text-noir">
                         <p class="font-titre text-4xl leading-none uppercase">{{ p.last_name }}</p>
-                        <p class="font-titre text-3xl leading-tight text-bleu uppercase">{{ p.first_name }}</p>
+                        <p class="font-titre text-3xl leading-tight text-accent uppercase">{{ p.first_name }}</p>
                         <p class="mt-2 text-lg">{{ p.school }} · {{ p.promotion }}</p>
-                        <p class="mt-1 text-sm text-doux">Ticket N° {{ p.number }}</p>
+                        <p class="mt-1 text-sm text-doux">Code {{ p.number }}@if (p.raffle_number) { · Tombola <strong class="text-noir">{{ p.raffle_number }}</strong> }</p>
                       </div>
                     }
                     @for (line of o.lines; track $index) { <p class="mt-3 text-lg">{{ line }}</p> }
                   </section>
-                  <button type="button" class="btn btn-jaune mt-5 w-full py-5 text-2xl" (click)="next()">
+                  <button type="button" class="btn btn-feu mt-5 w-full py-5 text-2xl" (click)="next()">
                     <svg lucideScanLine aria-hidden="true"></svg> Scanner le suivant
                   </button>
                 }
@@ -238,10 +239,10 @@ const HISTORY_LABELS: Record<string, string> = {
             }
 
             @if (phase() === 'network') {
-              <section class="bg-jaune p-5 text-noir" role="alert">
+              <section class="bg-ambre p-5 text-noir" role="alert">
                 <p class="flex items-center gap-2 font-titre text-2xl uppercase"><svg lucideWifiOff aria-hidden="true"></svg> Pas de réponse</p>
                 <p class="mt-2">{{ networkError() }}</p>
-                <p class="mt-2 text-sm">Réessayer est sans risque : si le repas a déjà été validé, le serveur l'indiquera.</p>
+                <p class="mt-2 text-sm">Réessayer est sans risque : si le plat a déjà été validé, le serveur l'indiquera.</p>
                 <button type="button" class="btn btn-noir mt-4 w-full" (click)="retry()">Réessayer</button>
                 <button type="button" class="btn btn-blanc mt-3 w-full" (click)="next()">Abandonner ce scan</button>
               </section>
@@ -254,7 +255,7 @@ const HISTORY_LABELS: Record<string, string> = {
     @if (phase() === 'outcome' && outcome()?.popup) {
       @if (outcome(); as o) {
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <section class="apparait w-full max-w-sm border-4 border-blanc bg-erreur p-6 text-blanc shadow-[6px_6px_0_#000]"
+          <section class="apparait w-full max-w-sm border-4 border-blanc bg-erreur p-6 text-blanc"
                    role="alertdialog" aria-modal="true" aria-labelledby="titre-alerte" aria-describedby="texte-alerte">
             <svg lucideTriangleExclamationPoint aria-hidden="true" class="size-14"></svg>
             <h2 id="titre-alerte" class="mt-2 font-titre text-4xl leading-none uppercase">{{ o.title }}</h2>
@@ -262,7 +263,7 @@ const HISTORY_LABELS: Record<string, string> = {
               <div class="mt-4 bg-blanc p-3 text-noir">
                 <p class="font-titre text-2xl leading-tight uppercase">{{ p.last_name }} {{ p.first_name }}</p>
                 <p>{{ p.school }} · {{ p.promotion }}</p>
-                <p class="text-sm text-doux">Ticket N° {{ p.number }}</p>
+                <p class="text-sm text-doux">Code {{ p.number }}@if (p.raffle_number) { · Tombola {{ p.raffle_number }} }</p>
               </div>
             }
             <div id="texte-alerte">
@@ -366,7 +367,7 @@ export class Controleur {
     if (this.phase() !== 'camera') return;
     const number = normalizeNumber(this.numberForm.getRawValue().number);
     if (number.length !== NUMBER_LENGTH) {
-      this.numberError.set(`Le numéro compte ${NUMBER_LENGTH} caractères, par exemple BD9K3F.`);
+      this.numberError.set(`Le code compte ${NUMBER_LENGTH} caractères, par exemple BD9K3F.`);
       return;
     }
     this.numberError.set('');
@@ -481,7 +482,7 @@ export class Controleur {
         }
         if (e instanceof HttpErrorResponse && e.status === 400) {
           // Contenu refusé par le serveur : ce n'est pas un problème réseau.
-          this.show({ ok: false, result: 'invalid', message: "QR code non reconnu : il ne provient pas du Week'Off." });
+          this.show({ ok: false, result: 'invalid', message: "QR code non reconnu : il ne provient pas de The Pulse." });
           return;
         }
         this.networkError.set(errorMessage(e));
@@ -530,7 +531,7 @@ export function describe(result: ScanResult, afterRetry = false): Outcome {
     case 'served':
       return {
         tone: 'success',
-        title: 'Repas remis',
+        title: 'Plat remis',
         lines: ['Ticket validé : il ne pourra plus servir.'],
         popup: false,
         participant,
@@ -539,7 +540,7 @@ export function describe(result: ScanResult, afterRetry = false): Outcome {
       if (afterRetry && result.same_controller) {
         return {
           tone: 'success',
-          title: 'Repas remis',
+          title: 'Plat remis',
           lines: [`Validation bien enregistrée à ${hour(result.consumed_at)} malgré la coupure.`],
           popup: false,
           participant,
@@ -551,7 +552,7 @@ export function describe(result: ScanResult, afterRetry = false): Outcome {
         lines: [
           result.same_controller
             ? `Tu as déjà validé ce ticket à ${hour(result.consumed_at)}.`
-            : `Repas servi à ${hour(result.consumed_at)}${result.consumed_by ? ` par ${result.consumed_by}` : ''}.`,
+            : `Plat servi à ${hour(result.consumed_at)}${result.consumed_by ? ` par ${result.consumed_by}` : ''}.`,
           'Ne pas servir une seconde fois.',
         ],
         popup: true,

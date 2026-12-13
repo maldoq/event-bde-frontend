@@ -13,8 +13,8 @@ describe('LocalTicket', () => {
   it('garde le ticket et verrouille le formulaire', () => {
     expect(store.get()).toBeNull();
     expect(store.isRegistered()).toBe(false);
-    store.save('WO1.abc');
-    expect(store.get()).toBe('WO1.abc');
+    store.save('PU2.abc');
+    expect(store.get()).toBe('PU2.abc');
     expect(store.isRegistered()).toBe(true);
   });
 

@@ -1,25 +1,20 @@
 import { Component, input } from '@angular/core';
 
-/** En-tête de page : ciel de l'affiche, grand titre, sol du terrain. */
+/** En-tête de page : grand titre blanc sur noir, brochettes de l'affiche au bord. */
 @Component({
   selector: 'app-page-head',
   template: `
-    <header class="ciel">
-      <div class="mx-auto max-w-6xl px-4 pt-10 pb-6 sm:px-8 sm:pt-14">
-        @if (kicker()) {
-          <p class="tag mb-4 bg-jaune text-sm text-noir">{{ kicker() }}</p>
-        }
-        <h1 class="apparait font-titre text-5xl leading-none uppercase sm:text-7xl">{{ title() }}</h1>
-        @if (lead()) {
-          <p class="mt-4 max-w-2xl text-lg text-blue-50">{{ lead() }}</p>
-        }
+    <header class="relative overflow-hidden border-b border-trait">
+      <img src="brand/brochettes.webp" alt="" width="250" height="640"
+           class="pointer-events-none absolute -top-6 right-0 hidden w-36 sm:block" />
+      <div class="relative mx-auto max-w-3xl px-4 py-12 sm:px-8 sm:py-16">
+        <h1 class="apparait titre-section">{{ title() }}</h1>
+        @if (lead()) { <p class="mt-2 font-script text-3xl text-ambre">{{ lead() }}</p> }
       </div>
-      <div class="sol"></div>
     </header>
   `,
 })
 export class PageHead {
   readonly title = input.required<string>();
-  readonly kicker = input<string>('');
   readonly lead = input<string>('');
 }

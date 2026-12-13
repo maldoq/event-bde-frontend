@@ -26,6 +26,11 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource/big-shoulders-display/latin-800.css",
+              "node_modules/@fontsource/outfit/latin-400.css",
+              "node_modules/@fontsource/outfit/latin-600.css",
+              "node_modules/@fontsource/outfit/latin-700.css",
+              "node_modules/@fontsource/yellowtail/latin-400.css",
               "src/styles.css"
             ]
           },

@@ -92,7 +92,7 @@ abstract class AxisChart {
         }
         @for (bar of bars(); track $index) {
           @if (bar.d) {
-            <path [attr.d]="bar.d" class="transition-colors" [class]="hover() === $index ? 'fill-bleu-nuit' : 'fill-bleu'" />
+            <path [attr.d]="bar.d" class="transition-colors" [class]="hover() === $index ? 'fill-accent' : 'fill-flamme'" />
           }
           @if ($index % every() === 0) {
             <text [attr.x]="bar.cx" [attr.y]="baseline + 18" text-anchor="middle" class="fill-doux text-[11px]">{{ points()[$index].label }}</text>
@@ -160,8 +160,8 @@ export class BarChart extends AxisChart {
                 class="stroke-trait" stroke-width="1" />
           <text [attr.x]="pad.left - 8" [attr.y]="y(t)" dy="0.32em" text-anchor="end" class="fill-doux text-[11px] tabular-nums">{{ t }}</text>
         }
-        <path [attr.d]="area()" class="fill-bleu/10" />
-        <path [attr.d]="line()" fill="none" class="stroke-bleu" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <path [attr.d]="area()" class="fill-flamme/10" />
+        <path [attr.d]="line()" fill="none" class="stroke-flamme" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
         @for (p of points(); track $index) {
           @if ($index % every() === 0) {
             <text [attr.x]="x($index)" [attr.y]="baseline + 18" text-anchor="middle" class="fill-doux text-[11px]">{{ p.label }}</text>
@@ -170,7 +170,7 @@ export class BarChart extends AxisChart {
         <line [attr.x1]="pad.left" [attr.x2]="width() - pad.right" [attr.y1]="baseline" [attr.y2]="baseline" class="stroke-doux" stroke-width="1" />
         @if (hover() !== null) {
           <line [attr.x1]="x(hover()!)" [attr.x2]="x(hover()!)" [attr.y1]="pad.top" [attr.y2]="baseline" class="stroke-doux" stroke-width="1" stroke-dasharray="3 3" />
-          <circle [attr.cx]="x(hover()!)" [attr.cy]="y(points()[hover()!].value)" r="5" class="fill-bleu stroke-blanc" stroke-width="2" />
+          <circle [attr.cx]="x(hover()!)" [attr.cy]="y(points()[hover()!].value)" r="5" class="fill-flamme stroke-blanc" stroke-width="2" />
         }
         <!-- Toute la zone du graphique capte le survol, pas seulement le trait. -->
         <rect [attr.x]="pad.left" [attr.y]="pad.top" [attr.width]="plotWidth()" [attr.height]="baseline - pad.top" fill="transparent" />

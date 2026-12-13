@@ -1,5 +1,6 @@
 import { niceScale } from '../../shared/charts/charts';
 import { generatePassword } from './admin-controllers';
+import { previewNumber } from './admin-raffle';
 import { SCHOOL_COLORS, frenchTime, mealPoints, registrationPoints, schoolSlices } from './admin-stats';
 
 describe('échelle des graphiques', () => {
@@ -30,9 +31,9 @@ describe('libellés des statistiques', () => {
     expect(perHour[1].tooltip).toContain('1 inscription');
   });
 
-  it('repas par quart d\'heure', () => {
+  it('plats par quart d\'heure', () => {
     const [point] = mealPoints('slot', 15, [{ start: '2026-11-14T15:45:00+00:00', count: 12, cumulative: 12 }]);
-    expect(point.tooltip).toBe('15 h 45 – 16 h : 12 repas');
+    expect(point.tooltip).toBe('15 h 45 – 16 h : 12 plats');
   });
 
   it('écoles : couleurs dans l\'ordre fixe, « Autres » en gris', () => {
@@ -42,7 +43,15 @@ describe('libellés des statistiques', () => {
       { label: 'Autres', count: 2, served: 1, other: true },
     ]);
     expect(slices.map((s) => s.color)).toEqual([SCHOOL_COLORS[0], SCHOOL_COLORS[1], '#9a9a94']);
-    expect(slices[0].detail).toBe('2 repas remis');
+    expect(slices[0].detail).toBe('2 plats remis');
+  });
+});
+
+describe('numéro de tombola', () => {
+  it('aperçu identique au format du serveur', () => {
+    expect(previewNumber('pulse-', 4, 42)).toBe('PULSE-0042');
+    expect(previewNumber('', 3, 7)).toBe('007');
+    expect(previewNumber('VIP ', 2, 120)).toBe('VIP120');
   });
 });
 

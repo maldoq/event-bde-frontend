@@ -30,7 +30,7 @@ const MESSAGES: Record<string, string> = {
 };
 
 const FINAL_MESSAGES: Record<string, { title: string; text: string }> = {
-  consumed: { title: 'Ticket utilisé', text: 'Bon Week’Off !' },
+  consumed: { title: 'Ticket utilisé', text: 'Ton plat a été remis. Garde ton numéro pour la tombola !' },
   rejected: { title: 'Ticket désactivé', text: "Rapproche-toi de l'équipe d'organisation." },
   revoked: { title: 'Ticket désactivé', text: "Rapproche-toi de l'équipe d'organisation." },
   expired: { title: 'Ticket expiré', text: "L'événement est terminé." },
@@ -56,9 +56,9 @@ type Ticket =
     LucideTriangleExclamationPoint,
   ],
   template: `
-    <app-page-head title="Enregistrement" kicker="Enregistrement des participants" />
+    <app-page-head title="Enregistrement" lead="Un QR code, un plat, un numéro de tombola" />
 
-    <section class="mx-auto max-w-3xl px-4 pt-10 sm:px-8">
+    <section class="mx-auto max-w-3xl px-4 pt-10 pb-16 sm:px-8">
       @if (token()) {
         @switch (ticket().kind) {
           @case ('loading') {
@@ -66,13 +66,13 @@ type Ticket =
           }
           @case ('unknown') {
             <div class="carte p-6">
-              <p class="font-titre text-3xl text-bleu uppercase">Ticket non reconnu</p>
+              <p class="font-titre text-3xl text-accent uppercase">Ticket non reconnu</p>
               <p class="mt-3">Le ticket gardé sur ce téléphone n'est plus reconnu. Rapproche-toi de l'équipe d'organisation.</p>
             </div>
           }
           @case ('error') {
             <p class="carte p-6 text-erreur" role="alert">{{ ticketError() }}</p>
-            <button type="button" class="btn btn-noir mt-5" (click)="loadTicket()">Réessayer</button>
+            <button type="button" class="btn btn-blanc mt-5" (click)="loadTicket()">Réessayer</button>
           }
           @case ('ready') {
             @if (ticketInfo(); as t) {
@@ -83,20 +83,27 @@ type Ticket =
               }
               <p class="mt-2 text-lg"><strong>{{ t.last_name }} {{ t.first_name }}</strong> · {{ t.school }} · {{ t.promotion }}</p>
 
+              @if (t.raffle_number) {
+                <p class="mt-5 bg-ambre px-5 py-4 text-noir">
+                  <span class="block font-semibold">Ton numéro de tombola</span>
+                  <span class="font-titre text-5xl leading-tight break-all sm:text-6xl">{{ t.raffle_number }}</span>
+                </p>
+              }
+
               @if (t.status === 'active') {
-                <div class="my-6 flex gap-3 border-l-4 border-rose bg-blanc p-4" role="alert">
-                  <svg lucideDownload aria-hidden="true" class="mt-0.5 shrink-0 text-rose"></svg>
+                <div class="my-6 flex gap-3 border-l-4 border-flamme bg-charbon p-4" role="alert">
+                  <svg lucideDownload aria-hidden="true" class="mt-0.5 shrink-0 text-flamme"></svg>
                   <div>
                     <p class="font-semibold">Conserve bien ce ticket.</p>
                     <p class="mt-1">
-                      Il te permettra de recevoir ton repas le jour du Week'Off : télécharge-le maintenant et présente son QR code à l'entrée.
+                      Son QR code donne droit à un seul plat. Télécharge-le maintenant et présente-le le soir de The Pulse.
                     </p>
                   </div>
                 </div>
                 <app-ticket-view [token]="token()" />
               } @else {
                 <div class="carte mt-6 p-6">
-                  <p class="font-titre text-3xl text-bleu uppercase">{{ finalMessage(t.status).title }}</p>
+                  <p class="font-titre text-3xl text-accent uppercase">{{ finalMessage(t.status).title }}</p>
                   <p class="mt-2">{{ finalMessage(t.status).text }}</p>
                 </div>
               }
@@ -105,9 +112,9 @@ type Ticket =
         }
       } @else if (locked()) {
         <div class="carte flex gap-4 p-6">
-          <svg lucideLock aria-hidden="true" class="size-8 shrink-0 text-bleu"></svg>
+          <svg lucideLock aria-hidden="true" class="size-8 shrink-0 text-accent"></svg>
           <div>
-            <p class="font-titre text-3xl text-bleu uppercase">Déjà enregistré</p>
+            <p class="font-titre text-3xl text-accent uppercase">Déjà enregistré</p>
             <p class="mt-2">{{ lockMessage() }}</p>
           </div>
         </div>
@@ -115,15 +122,15 @@ type Ticket =
         <p class="text-doux">Chargement…</p>
       } @else if (!event()?.registration_open) {
         <div class="carte p-6">
-          <p class="flex items-center gap-2 font-titre text-3xl text-bleu uppercase">
+          <p class="flex items-center gap-2 font-titre text-3xl text-accent uppercase">
             <svg lucideTicket aria-hidden="true" class="size-8"></svg> Bientôt ouvert
           </p>
           <p class="mt-2">L'enregistrement n'est pas encore ouvert. Reviens ici dès l'annonce de l'organisation.</p>
         </div>
       } @else {
         <p class="text-lg">
-          Pour une bonne organisation du Week'Off, nous enregistrons tous les participants. Renseigne tes informations :
-          un seul enregistrement est possible par téléphone, prends le temps de bien les vérifier.
+          Renseigne tes informations pour recevoir ton ticket.
+          Un seul enregistrement est possible par téléphone : vérifie-les bien.
         </p>
 
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="mt-8 grid gap-5 sm:grid-cols-2">
@@ -143,8 +150,8 @@ type Ticket =
           </div>
 
           @if (nameWarning()) {
-            <p class="flex gap-2 border-l-4 border-jaune bg-blanc p-4 sm:col-span-2" role="status">
-              <svg lucideTriangleExclamationPoint aria-hidden="true" class="mt-0.5 shrink-0 text-orange"></svg>
+            <p class="flex gap-2 border-l-4 border-ambre bg-charbon p-4 sm:col-span-2" role="status">
+              <svg lucideTriangleExclamationPoint aria-hidden="true" class="mt-0.5 shrink-0 text-ambre"></svg>
               {{ nameWarning() }}
             </p>
           }
@@ -164,21 +171,21 @@ type Ticket =
 
           <div class="sm:col-span-2">
             <label class="flex items-start gap-3">
-              <input type="checkbox" formControlName="consent" class="mt-1 size-5 shrink-0 accent-bleu" />
+              <input type="checkbox" formControlName="consent" class="mt-1 size-5 shrink-0 accent-flamme" />
               <span>
                 J'accepte que mes nom, prénoms, école et classe soient utilisés par le BDE INP-HB uniquement pour
-                l'organisation du Week'Off.
+                l'organisation de The Pulse 2 et de sa tombola.
               </span>
             </label>
             @if (invalid('consent')) { <p class="champ-erreur">{{ error('consent') }}</p> }
           </div>
 
           @if (submitError()) {
-            <p class="border-l-4 border-erreur bg-blanc p-4 font-semibold text-erreur sm:col-span-2" role="alert">{{ submitError() }}</p>
+            <p class="border-l-4 border-erreur bg-charbon p-4 font-semibold text-erreur sm:col-span-2" role="alert">{{ submitError() }}</p>
           }
 
           <div class="sm:col-span-2">
-            <button type="submit" class="btn btn-jaune w-full text-xl sm:w-auto" [disabled]="submitting()">
+            <button type="submit" class="btn btn-feu w-full text-xl sm:w-auto" [disabled]="submitting()">
               @if (submitting()) { <svg lucideLoaderCircle class="animate-spin" aria-hidden="true"></svg> Enregistrement… }
               @else { M'enregistrer }
             </button>

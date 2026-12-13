@@ -1,8 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 
-const TICKET_KEY = 'weekoff.ticket.v1';
-const DEVICE_KEY = 'weekoff.device.v1';
-const REGISTERED_KEY = 'weekoff.registered.v1';
+const TICKET_KEY = 'pulse2.ticket.v1';
+const DEVICE_KEY = 'pulse2.device.v1';
+const REGISTERED_KEY = 'pulse2.registered.v1';
 
 /**
  * Le jeton n'existe que sur l'appareil d'inscription : le serveur n'en garde que l'empreinte.

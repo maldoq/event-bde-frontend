@@ -15,13 +15,13 @@ export function remaining(target: number, now: number) {
   selector: 'app-countdown',
   template: `
     @if (left().done) {
-      <p class="tag bg-jaune text-noir text-xl">C'est parti !</p>
+      <p class="tag bg-ambre text-noir text-2xl">C'est parti !</p>
     } @else {
       <div class="flex gap-1.5" role="timer" [attr.aria-label]="label()">
         @for (unit of units(); track unit.label) {
-          <div class="min-w-14 bg-blanc px-2 pt-1.5 pb-1 text-center">
-            <span class="block font-titre text-3xl leading-none text-bleu">{{ unit.value }}</span>
-            <span class="block text-[10px] font-semibold uppercase tracking-wide text-noir">{{ unit.label }}</span>
+          <div class="min-w-16 border border-trait bg-charbon px-2 pt-1.5 pb-1.5 text-center">
+            <span class="block font-titre text-3xl leading-none text-ambre">{{ unit.value }}</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-doux">{{ unit.label }}</span>
           </div>
         }
       </div>

@@ -1,9 +1,9 @@
 import { describe as describeResult, normalizeNumber } from './controleur';
 
-const participant = { first_name: 'Awa', last_name: 'Kone', school: 'ESI', promotion: 'STIC 1', number: 'BD9K3F' };
+const participant = { first_name: 'Awa', last_name: 'Kone', school: 'ESI', promotion: 'STIC 1', number: 'BD9K3F', raffle_number: 'PULSE-0001' };
 
 describe('résultat du scan', () => {
-  it('repas remis : vert, avec le titulaire, sans alerte', () => {
+  it('plat remis : vert, avec le titulaire, sans alerte', () => {
     const o = describeResult({ ok: true, result: 'served', participant });
     expect(o.tone).toBe('success');
     expect(o.popup).toBe(false);
@@ -21,7 +21,7 @@ describe('résultat du scan', () => {
     });
     expect(o.popup).toBe(true);
     expect(o.title).toBe('QR code déjà utilisé');
-    expect(o.lines[0]).toBe('Repas servi à 16h05 par Awa Kone.');
+    expect(o.lines[0]).toBe('Plat servi à 16h05 par Awa Kone.');
   });
 
   it('déjà validé par soi-même plus tôt : alerte aussi', () => {

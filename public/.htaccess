@@ -1,4 +1,4 @@
-# Week'Off sous bde.inphb.ci/weekoff (dossier public_html/weekoff).
+# Site The Pulse 2, sous bde.inphb.ci/weekoff (dossier public_html/weekoff).
 # Les routes Angular (/weekoff/tickets, /weekoff/controleur...) retombent sur index.html.
 Options -Indexes
 DirectoryIndex index.html

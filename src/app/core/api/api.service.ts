@@ -45,6 +45,7 @@ export interface RegistrationResult {
   token: string;
   first_name: string;
   last_name: string;
+  raffle_number: string | null;
   warning: string | null;
 }
 
@@ -56,6 +57,7 @@ export interface TicketInfo {
   last_name: string;
   school: string;
   promotion: string;
+  raffle_number: string | null;
 }
 
 /** Toutes les règles vivent dans Django : ce service ne fait que transmettre. */
@@ -133,6 +135,22 @@ export class ApiService {
     return this.http.get<AdminStats>('/api/admin/stats/');
   }
 
+  raffle(): Observable<RaffleSettings> {
+    return this.http.get<RaffleSettings>('/api/admin/raffle/');
+  }
+
+  setRaffle(body: { prefix: string; digits: number; next: number }): Observable<RaffleSettings> {
+    return this.http.patch<RaffleSettings>('/api/admin/raffle/', body);
+  }
+
+  participants(q: string, page: number): Observable<ParticipantPage> {
+    return this.http.get<ParticipantPage>('/api/admin/participants/', { params: { q, page } });
+  }
+
+  setRaffleNumber(id: string, raffle_number: string): Observable<ParticipantRow> {
+    return this.http.patch<ParticipantRow>(`/api/admin/participants/${id}/`, { raffle_number });
+  }
+
   controllers(): Observable<Controller[]> {
     return this.http.get<Controller[]>('/api/admin/controllers/');
   }
@@ -149,6 +167,31 @@ export class ApiService {
   sitePoster(format: 'png' | 'pdf'): Observable<Blob> {
     return this.http.get('/api/admin/site-poster/', { params: { output: format }, responseType: 'blob' });
   }
+}
+
+export interface RaffleSettings {
+  prefix: string;
+  digits: number;
+  next: number;
+  /** Numéro que recevra le prochain participant. */
+  preview: string;
+}
+
+export interface ParticipantRow {
+  id: string;
+  last_name: string;
+  first_name: string;
+  school: string;
+  promotion: string;
+  raffle_number: string | null;
+  served: boolean;
+}
+
+export interface ParticipantPage {
+  count: number;
+  page: number;
+  page_size: number;
+  items: ParticipantRow[];
 }
 
 export interface StaffUser {
@@ -217,7 +260,7 @@ export interface ScanResult {
   ok: boolean;
   result: ScanResultCode;
   message?: string;
-  participant?: { first_name: string; last_name: string; school: string; promotion: string; number: string };
+  participant?: { first_name: string; last_name: string; school: string; promotion: string; number: string; raffle_number: string | null };
   consumed_at?: string;
   consumed_by?: string | null;
   same_controller?: boolean;

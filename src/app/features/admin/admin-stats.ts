@@ -27,8 +27,7 @@ export function frenchTime(date: Date): string {
 }
 
 function plural(n: number, word: string): string {
-  // « repas » est invariable.
-  return `${n} ${word}${n > 1 && !word.endsWith('s') ? 's' : ''}`;
+  return `${n} ${word}${n > 1 ? 's' : ''}`;
 }
 
 export function registrationPoints(step: 'hour' | 'day', buckets: TimeBucket[], cumulative: boolean): ChartPoint[] {
@@ -46,11 +45,11 @@ export function mealPoints(step: 'slot' | 'hour' | 'day', minutes: number, bucke
   return buckets.map((b) => {
     const start = new Date(b.start);
     if (step === 'day') {
-      return { label: dayFmt.format(start), value: b.count, tooltip: `${longDayFmt.format(start)} : ${plural(b.count, 'repas')}` };
+      return { label: dayFmt.format(start), value: b.count, tooltip: `${longDayFmt.format(start)} : ${plural(b.count, 'plat')}` };
     }
     const end = new Date(start.getTime() + minutes * 60_000);
     const day = step === 'hour' ? `${dayFmt.format(start)} · ` : '';
-    return { label: frenchTime(start), value: b.count, tooltip: `${day}${frenchTime(start)} – ${frenchTime(end)} : ${plural(b.count, 'repas')}` };
+    return { label: frenchTime(start), value: b.count, tooltip: `${day}${frenchTime(start)} – ${frenchTime(end)} : ${plural(b.count, 'plat')}` };
   });
 }
 
@@ -64,7 +63,7 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
     label: g.label,
     value: g.count,
     color: g.other ? OTHER_COLOR : SCHOOL_COLORS[i % SCHOOL_COLORS.length],
-    detail: `${plural(g.served ?? 0, 'repas')} remis`,
+    detail: `${plural(g.served ?? 0, 'plat')} remis`,
   }));
 }
 
@@ -73,8 +72,8 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
   imports: [BarChart, DonutChart, LineChart, LucideChartColumn, LucideChartLine, LucideChartPie, LucideRefreshCw, LucideUtensils],
   template: `
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h2 class="font-titre text-3xl text-bleu uppercase">Statistiques</h2>
-      <button type="button" class="flex items-center gap-2 text-sm font-semibold text-bleu" (click)="load()">
+      <h2 class="font-titre text-3xl text-accent uppercase">Statistiques</h2>
+      <button type="button" class="flex items-center gap-2 text-sm font-semibold text-accent" (click)="load()">
         <svg lucideRefreshCw aria-hidden="true" class="size-4" [class.animate-spin]="loading()"></svg>
         Actualiser · mise à jour auto. toutes les 30 s
       </button>
@@ -83,9 +82,9 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
 
     @if (stats(); as s) {
       <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div class="carte-chiffre"><dt>Inscrits</dt><dd class="text-bleu">{{ s.totals.participants }}</dd></div>
+        <div class="carte-chiffre"><dt>Inscrits</dt><dd class="text-accent">{{ s.totals.participants }}</dd></div>
         <div class="carte-chiffre">
-          <dt>Repas remis</dt>
+          <dt>Plats remis</dt>
           <dd class="text-succes">{{ s.totals.served }}</dd>
           <p class="text-xs text-doux">{{ servedRate() }} des inscrits</p>
         </div>
@@ -117,7 +116,7 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
 
         <section class="carte p-5" aria-labelledby="titre-ecoles">
           <h3 id="titre-ecoles" class="titre-graphe"><svg lucideChartPie aria-hidden="true"></svg> Répartition par école</h3>
-          <p class="sous-titre">Inscrits par école, et repas déjà remis.</p>
+          <p class="sous-titre">Inscrits par école, et plats déjà remis.</p>
           @if (schools().length) {
             <app-donut-chart class="mt-4" [slices]="schools()" label="Diagramme circulaire de la répartition des inscrits par école" />
           } @else {
@@ -126,12 +125,12 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
         </section>
 
         <section class="carte p-5" aria-labelledby="titre-repas">
-          <h3 id="titre-repas" class="titre-graphe"><svg lucideUtensils aria-hidden="true"></svg> Repas servis</h3>
-          <p class="sous-titre">Repas remis {{ mealPeriod(s.meals.step, s.meals.minutes) }}.@if (peak(); as p) { Pic : {{ p }}. }</p>
+          <h3 id="titre-repas" class="titre-graphe"><svg lucideUtensils aria-hidden="true"></svg> Plats servis</h3>
+          <p class="sous-titre">Plats remis {{ mealPeriod(s.meals.step, s.meals.minutes) }}.@if (peak(); as p) { Pic : {{ p }}. }</p>
           @if (meals().length) {
-            <app-bar-chart class="mt-4" [points]="meals()" label="Histogramme des repas servis" />
+            <app-bar-chart class="mt-4" [points]="meals()" label="Histogramme des plats servis" />
           } @else {
-            <p class="vide">Aucun repas servi pour l'instant.</p>
+            <p class="vide">Aucun plat servi pour l'instant.</p>
           }
         </section>
 
@@ -143,7 +142,7 @@ export function schoolSlices(groups: StatGroup[]): Slice[] {
                 <li class="grid grid-cols-[minmax(6rem,12rem)_1fr_3rem] items-center gap-3 text-sm">
                   <span class="truncate font-semibold" [title]="c.label">{{ c.label }}</span>
                   <span class="h-3 bg-papier" aria-hidden="true">
-                    <span class="block h-full rounded-r-sm" [class]="c.other ? 'bg-doux/50' : 'bg-bleu'" [style.width.%]="share(c.count, s.classes)"></span>
+                    <span class="block h-full rounded-r-sm" [class]="c.other ? 'bg-doux/50' : 'bg-noir'" [style.width.%]="share(c.count, s.classes)"></span>
                   </span>
                   <span class="text-right tabular-nums">{{ c.count }}</span>
                 </li>

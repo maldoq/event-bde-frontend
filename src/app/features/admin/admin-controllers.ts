@@ -49,12 +49,12 @@ export function generatePassword(): string {
           <p class="champ-aide">10 caractères au moins. Transmets-le au contrôleur en main propre.</p>
         </div>
         <label class="flex items-start gap-3">
-          <input type="checkbox" formControlName="can_scan" class="mt-1 size-5 accent-bleu" />
+          <input type="checkbox" formControlName="can_scan" class="mt-1 size-5 accent-flamme" />
           <span>Autoriser à scanner et valider les tickets dès maintenant</span>
         </label>
         @if (formError()) { <p class="font-semibold text-erreur" role="alert">{{ formError() }}</p> }
         @if (created()) { <p class="font-semibold text-succes" role="status">{{ created() }}</p> }
-        <button type="submit" class="btn btn-jaune" [disabled]="busy()">
+        <button type="submit" class="btn btn-feu" [disabled]="busy()">
           @if (busy()) { <svg lucideLoaderCircle class="animate-spin" aria-hidden="true"></svg> } Créer le compte
         </button>
       </form>
@@ -75,7 +75,7 @@ export function generatePassword(): string {
                   <p class="font-semibold">{{ c.first_name }} {{ c.last_name }}</p>
                   <p class="truncate text-sm text-doux">{{ c.email }}</p>
                   <p class="mt-1 text-xs text-doux">
-                    {{ c.served }} repas validé{{ c.served > 1 ? 's' : '' }} ·
+                    {{ c.served }} plat{{ c.served > 1 ? 's' : '' }} remis ·
                     @if (c.last_login) { dernière connexion le {{ c.last_login | date: 'd MMM à HH:mm' : tz }} } @else { jamais connecté }
                   </p>
                 </div>
@@ -86,7 +86,7 @@ export function generatePassword(): string {
                 }
               </div>
               <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" class="btn text-base" [class]="c.can_scan ? 'btn-noir' : 'btn-jaune'"
+                <button type="button" class="btn text-base" [class]="c.can_scan ? 'btn-noir' : 'btn-feu'"
                         [disabled]="pending() === c.id" (click)="setScan(c, !c.can_scan)">
                   @if (pending() === c.id) { <svg lucideLoaderCircle class="animate-spin" aria-hidden="true"></svg> }
                   {{ c.can_scan ? 'Retirer le droit de scan' : 'Redonner le droit de scan' }}
@@ -100,7 +100,7 @@ export function generatePassword(): string {
                   <label class="sr-only" [attr.for]="'mdp-' + c.id">Nouveau mot de passe de {{ c.first_name }}</label>
                   <input [id]="'mdp-' + c.id" type="text" formControlName="password" class="champ font-mono" autocomplete="new-password" spellcheck="false" />
                   <button type="button" class="btn btn-blanc px-3" (click)="suggestReset()" aria-label="Générer un mot de passe"><svg lucideDices aria-hidden="true"></svg></button>
-                  <button type="submit" class="btn btn-jaune text-base" [disabled]="pending() === c.id">Enregistrer</button>
+                  <button type="submit" class="btn btn-feu text-base" [disabled]="pending() === c.id">Enregistrer</button>
                 </form>
               }
               @if (rowMessage()?.id === c.id) {

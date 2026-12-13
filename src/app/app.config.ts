@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     // Cookie CSRF renommé : le Django du site du BDE utilise déjà « csrftoken » sur le même domaine.
     provideHttpClient(
       withInterceptors([apiBaseInterceptor]),
-      withXsrfConfiguration({ cookieName: 'weekoff_csrftoken', headerName: 'X-CSRFToken' }),
+      withXsrfConfiguration({ cookieName: 'pulse_csrftoken', headerName: 'X-CSRFToken' }),
     ),
     { provide: LOCALE_ID, useValue: 'fr' },
   ],
