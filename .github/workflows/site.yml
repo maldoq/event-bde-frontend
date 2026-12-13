@@ -1,0 +1,42 @@
+# À chaque envoi sur main : teste et construit le site, puis place le résultat sur la branche « site ».
+# Le serveur (deploy_pulse.sh) installe cette branche : il n'a besoin ni de Node ni d'un envoi de fichiers.
+name: Construire le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx ng test --watch=false
+      - run: npx ng build
+      - name: Publier sur la branche site
+        working-directory: dist/frontend/browser
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          test -f index.html && test -f .htaccess
+          git init -q -b site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          # Le script de déploiement lit ce message pour savoir si le site correspond au dernier code.
+          git commit -q -m "$GITHUB_SHA"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" site
